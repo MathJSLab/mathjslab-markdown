@@ -19,6 +19,8 @@ Brazilian Portuguese, English and Spanish.
 - [Architecture and package boundaries](architecture.md)
 - [Public API and presets](public-api.md)
 - [Integration and deployment](integration.md)
+- [MathJSLab 3.0.0 migration and validation](mathjslab-3.0.0-migration.md)
+- [Development dependency audit and compatibility checks](development-dependency-audit.md)
 - [Rendering, navigation and diagnostics](rendering.md)
 - [Lifecycle and resource ownership](lifecycle.md)
 - [Security and resource policy](security-and-resources.md)
@@ -31,6 +33,10 @@ Brazilian Portuguese, English and Spanish.
 - [Scripted stimuli and checks](extensions/hdl-interactive.md#scripted-stimuli-and-checks)
 - [Incremental results](incremental-results.md)
 - [Inspection and local export](inspection-and-export.md)
+
+## Release operations
+
+- [Local npm staged publishing](npm-publishing.md)
 
 ## Decisions and verification records
 

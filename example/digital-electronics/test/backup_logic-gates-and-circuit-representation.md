@@ -2,10 +2,10 @@
 
 # 4. Portas lógicas e representação de circuitos
 
-No [Capítulo 3](boolean-algebra-and-logic-functions.md), estudamos funções
-booleanas como objetos matemáticos, independentemente dos dispositivos que as
-realizam. Neste capítulo, passamos da **função** à sua **representação como
-circuito**: portas lógicas, conexões, símbolos e diagramas temporais. A
+No [Capítulo 3](../pt/boolean-algebra-and-logic-functions.md), estudamos
+funções booleanas como objetos matemáticos, independentemente dos dispositivos
+que as realizam. Neste capítulo, passamos da **função** à sua **representação
+como circuito**: portas lógicas, conexões, símbolos e diagramas temporais. A
 passagem é importante porque uma mesma função admite várias redes de portas,
 com diferentes quantidades de componentes, níveis de lógica, atrasos e
 necessidades de acionamento.
@@ -199,7 +199,7 @@ integrado NAND contenha necessariamente duas portas físicas separadas. O
 comportamento pode ser implementado diretamente por uma rede de transistores.
 
 Pelos teoremas de De Morgan, estudados na
-[Seção 3.3.5](boolean-algebra-and-logic-functions.md#sec-boolean-order-demorgan),
+[Seção 3.3.5](../pt/boolean-algebra-and-logic-functions.md#sec-boolean-order-demorgan),
 temos
 
 $$
@@ -528,7 +528,7 @@ flowchart TD
 <!-- prettier-ignore -->
 A {@ref fig-representation-levels} enfatiza que um símbolo lógico não equivale
 a um esquema de transistores. Para circuitos reais, os níveis elétricos e as
-condições de carga estudados na [Seção 1.4](introduction-to-digital-electronics.md#sec-logic-levels-electrical-signals)
+condições de carga estudados na [Seção 1.4](../pt/introduction-to-digital-electronics.md#sec-logic-levels-electrical-signals)
 continuam relevantes.
 
 ## 4.6. Implementação de funções por portas lógicas {#sec-implementing-boolean-functions}
@@ -1174,5 +1174,5 @@ aplicáveis ao projeto concreto.
 
 ---
 
-[Voltar ao sumário](README.md) ·
-[Capítulo 3 — Álgebra booleana e funções lógicas](boolean-algebra-and-logic-functions.md)
+[Voltar ao sumário](../pt/README.md) ·
+[Capítulo 3 — Álgebra booleana e funções lógicas](../pt/boolean-algebra-and-logic-functions.md)

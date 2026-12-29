@@ -12,9 +12,7 @@
 [![NPM Downloads](https://img.shields.io/npm/d18m/mathjslab-markdown)](https://www.npmjs.com/package/mathjslab-markdown)
 [![NPM Downloads per week](https://img.shields.io/npm/dw/mathjslab-markdown)](https://www.npmjs.com/package/mathjslab-markdown)
 [![jsDelivr hits (npm)](https://img.shields.io/jsdelivr/npm/hy/mathjslab-markdown)](https://www.jsdelivr.com/package/npm/mathjslab-markdown)
-[![Libraries.io SourceRank](https://img.shields.io/librariesio/sourcerank/npm/mathjslab-markdown)](https://libraries.io/npm/mathjslab-markdown/sourcerank)
 [![NPM Unpacked Size](https://img.shields.io/npm/unpacked-size/mathjslab-markdown)](https://www.npmjs.com/package/mathjslab-markdown)
-[![NPM package minimized gzipped size](https://img.shields.io/bundlejs/size/mathjslab-markdown)](https://www.npmjs.com/package/mathjslab-markdown)
 
 > A reusable Markdown engine, educational extensions and optional
 > `<markdown-document>` Web Component from the
@@ -109,13 +107,15 @@ choose to enable. Source ESM uses a bundler CSS inline query for maps.
 | `mathjslab-markdown/bundles/*`          | Standalone browser bundles and assets          |
 | `mathjslab-markdown/compat/*`           | Compatibility modules for application adapters |
 
-MathJSLab is an optional peer dependency (`^2.10.0`). Its integration receives
-executors, Workers and renderers from the host; the core engine has no
+The MathJSLab integration targets the `mathjslab` dependency (`^3.0.0`). It
+receives executors, Workers and renderers from the host; the core engine has no
 dependency on `mathjslab-app` or Plotly. Standalone bundles share a runtime:
 deploy the entire `dist/browser` tree, including its chunks and assets.
 
-Hosts enabling the MathJSLab adapter install `mathjslab@^2.10.0` explicitly.
-The
+Hosts enabling the MathJSLab adapter must deploy matching MathJSLab 3.0.0
+runtime and Worker assets from the published npm package. The
+[migration and validation record](doc/mathjslab-3.0.0-migration.md) preserves
+the earlier validation against the local release candidate. The
 [integration guide](doc/integration.md#numeric-sessions-in-the-browser-worker-adapter)
 documents numeric defaults, live backend conversion, reset and Worker recovery.
 
@@ -192,16 +192,18 @@ Additional languages can be added under `example/`.
 
 ## Development
 
-Use Node.js `^22.13.0 || >=24` and npm 10 or newer. Development and release
-validation use the published `mathjslab@^2.10.0` development dependency and
-matching optional peer range. Install with `npm ci` to reproduce the lockfile.
-Joint development may temporarily use `file:../mathjslab` after building the
-sibling core; restore registry dependencies and regenerate the lockfile before
-release validation. Dependency maintenance with the current `npm-check-updates`
-requires Node.js `^22.22.2 || ^24.15.0 || >=26.0.0`.
+Use Node.js 24 or newer and npm 10 or newer for development and the full
+renderer build. The optional 3Dmol 3 renderer requires Node.js 24; the core
+package's runtime range remains `^22.13.0 || >=24`. The release manifest
+targets the published `mathjslab@^3.0.0`; use `npm ci` to install the locked
+registry dependencies. The [migration record](doc/mathjslab-3.0.0-migration.md)
+documents the earlier local candidate validation. Temporary validation paths do
+not belong in the release manifest or lockfile. For dependency maintenance on
+the development toolchain, use Node.js `^24.15.0 || >=26.0.0` to satisfy
+`npm-check-updates` as well.
 
 ```shell
-npm install
+npm ci --ignore-scripts
 npm run lint
 npm run typecheck
 npm test
@@ -215,6 +217,14 @@ commit messages and build timing. `build:script` compiles these helpers using
 declarations; `build:browser` builds all browser entries together to preserve
 shared runtime identity. `build:dev` builds for development; `build` performs a
 clean production build.
+
+The production Webpack loader uses TypeScript 7 through the
+`@typescript/native` package alias. Declaration generation, source checks, Jest
+and ESLint retain the TypeScript 6 compatibility package; build/check scripts
+call its `tsc6` executable explicitly. Use the project scripts to select the
+intended compiler when both packages are installed. Browser compilation
+disables declaration emission; `build:types` remains authoritative for the
+package's public declarations.
 
 | Command                               | Purpose                                            |
 | ------------------------------------- | -------------------------------------------------- |
@@ -240,6 +250,10 @@ package.
 
 ## Release preparation
 
+Use the package's `latest` npm dist-tag for the current published release. See
+[CHANGES.md](CHANGES.md) and the [publishing record](doc/npm-publishing.md) for
+release status and validation.
+
 Use separate maintenance, validation and publication steps:
 
 ```shell
@@ -249,26 +263,26 @@ npm run release:prepare
 ```
 
 `deps:check` checks all dependency groups against the npm `latest` tags,
-including the optional peer and the TypeScript package alias. `deps:update`
-updates the manifest, installs dependencies and refreshes transitive
-dependencies within their declared ranges. Keep and review `package-lock.json`;
-use `npm ci` to reproduce the resolved installation. The 3Dmol compatibility
-recipe and HDL toolchains remain separately pinned and require their own
-compatibility and reproduction review when upgraded. `repo:sync` explicitly
-synchronizes shared organization files and is independent of dependency
-updates.
+including MathJSLab and the TypeScript package alias. `deps:update` updates the
+manifest, installs dependencies and refreshes transitive dependencies within
+their declared ranges. Keep and review `package-lock.json`; use `npm ci` to
+reproduce the resolved installation. The 3Dmol compatibility recipe and HDL
+toolchains remain separately pinned and require their own compatibility and
+reproduction review when upgraded. `repo:sync` explicitly synchronizes shared
+organization files and is independent of dependency updates.
 
-The
-[dependency audit](https://github.com/MathJSLab/mathjslab-markdown/blob/main/doc/dependency-audit.md)
-records the release's production and development findings. Review these rather
-than applying `npm audit fix --force` across incompatible toolchain versions.
+The [current dependency audit](doc/development-dependency-audit.md) records the
+scoped development dependency fixes and their compatibility checks. Review
+these before changing toolchain versions through `npm audit fix --force`.
 
-`check` runs lint, type checking, unit tests and HDL CI helper tests.
-`release:prepare` first checks HDL release evidence and runs `check`, then
-creates the npm archive. Its `prepack` hook performs one clean production
-build, distribution tests and package verification. `pack:dry-run` only
-inspects an existing build. `format:check` checks formatting; `format`
-explicitly rewrites it.
+`check` runs lint, type checking, unit tests, HDL CI helper tests and the
+dependency compatibility checks in `test:dependencies`. `release:prepare` first
+checks HDL release evidence and runs `check`, then builds and verifies the
+production distribution, then preserves the npm archive and receipt. Standalone
+`release:pack` requires the same release gates. The existing `prepack` hook
+still performs the same build and distribution checks for direct `npm pack`
+invocations. `pack:dry-run` only inspects an existing build. `format:check`
+checks formatting; `format` explicitly rewrites it.
 
 For browser validation, install Playwright engines with
 `npx playwright-core install chromium firefox webkit`, then run
@@ -281,30 +295,46 @@ remaining specialized HDL suites are available through the individual
 `test:hdl:*` scripts. The workflow also validates the archive in the host
 application.
 
+The Markdown browser runners use Playwright-managed engines by default. Set
+`MATHJSLAB_BROWSER_EXECUTABLE` to use an installed Chromium/Chrome executable;
+Firefox and WebKit continue to use their managed engines. The runners log the
+browser version and executable selection so results identify the actual
+environment.
+
 After validation, choose an unused package version and update the release
 notes:
 
 ```shell
 npm version patch --no-git-tag-version
 npm run release:validate
-npm run release:publish
+npm run release:resume
 ```
 
-`release:publish` runs `npm publish`. Its `prepublishOnly` hook runs
-`release:check`, followed by `prepack` to rebuild and verify the distribution.
-Direct `npm publish` uses the same hooks. To publish the exact archive produced
-by a successful `release:validate`, pass its filename:
-`npm run release:publish -- ./mathjslab-markdown-VERSION.tgz` (replace
-`VERSION` with the validated version). npm does not run lifecycle hooks when
-publishing an archive; use this form only after validation and preserve the
-tested archive. Registry authentication and any required OTP must be available.
-Review, commit, push and tag the release separately. `do:all` is a deprecated
-alias for `release:prepare`; it no longer changes dependencies, formats files,
-commits, pushes or publishes. `update` aliases `deps:update`. The combined
-`git:all:npm:publish` command has been removed. The package includes the
-production distribution, package metadata, README, release notes, contributor
-resources, license and the complete teaching example catalogue. Documentation
-remains available in the repository.
+`release:publish` and `npm:publish` now alias `release:stage`. They submit the
+preserved, validated tarball with official npm Staged Publishing and stop while
+it awaits human 2FA approval on npmjs.com. They do not publish directly. After
+approval on a physical device, run `npm run release:complete` to verify the
+exact version, integrity and dist-tag before continuing the release. Staging
+requires npm >=11.15.0 and a compatible Node >=22.14.0; the installed npm CLI
+may require a newer Node version. Use `npm run release:stage -- --dry-run` for
+a registry read/simulation without submission. Use the existing shared Stage
+Only credential. Windows registry commands load it automatically from DPAPI,
+using the same setup as the core. `npm run release:resume` also waits for human
+approval and then verifies the publication without rebuilding. See
+[local npm staged publishing](https://github.com/MathJSLab/mathjslab-markdown/blob/main/doc/npm-publishing.md)
+for credential isolation, artifact preservation, interrupted-release recovery
+and validation limits. Do not rerun preparation or clean saved results while
+approval is pending.
+
+Review, commit, push and tag the release separately. `do:all` now follows the
+core: `release:prepare` then `release:resume`. It can submit a stage and must
+only be run when that upload is authorized. `release:prepare` alone remains
+local preparation. Neither route commits, pushes or changes account settings.
+`update` aliases `deps:update`. The combined `git:all:npm:publish` command has
+been removed. The package includes the production distribution, package
+metadata, README, release notes, contributor resources, license and the
+complete teaching example catalogue. Documentation remains available in the
+repository.
 
 Publish the compatible `mathjslab` version before consumers enable its
 integration. Run publication commands only when deliberately releasing.

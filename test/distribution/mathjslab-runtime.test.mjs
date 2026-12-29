@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Worker } from 'node:worker_threads';
+import { Complex, Interpreter, MultiArray } from 'mathjslab';
+import { createInProcessMathJSLabRuntime, RemoteMathJSLabRuntime, RuntimeValueCodec, runtimeValueCodecVersion } from 'mathjslab/runtime';
 import { createBrowserMathJSLabWorkerExecutor } from 'mathjslab-markdown/mathjslab';
 
 const workerFactory = () => {
@@ -25,7 +27,7 @@ const workerFactory = () => {
   };
 };
 
-test('published integration executes mathjslab 2.10.0 through a real module Worker', { timeout: 20000 }, async () => {
+test('installed integration executes mathjslab 3.0.0 through a real module Worker', { timeout: 20000 }, async () => {
   const executor = createBrowserMathJSLabWorkerExecutor({ toMathML: (source) => source, workerFactory });
   const context = { blockIndex: 0, statementIndex: 0 };
   try {
@@ -53,6 +55,96 @@ test('published integration executes mathjslab 2.10.0 through a real module Work
     await executor.dispose();
   }
 });
+
+test('matrix and cell literals remain syntax until evaluation', () => {
+  const interpreter = Interpreter.Create();
+  for (const [source, cell] of [
+    ['[1,2;3,4]', false],
+    ['{1,"label";[2,3],struct("k",4)}', true],
+  ]) {
+    const tree = interpreter.Parse(source);
+    assert.equal(tree.type, 'LIST');
+    const literal = tree.list[0];
+    assert.equal(literal.type, 'ARRAY_LITERAL');
+    assert.equal(literal.isCell, cell);
+    assert.deepEqual(literal.rowEnds, [2, 4]);
+    assert.equal(literal.elements.length, 4);
+    assert.equal(MultiArray.isInstanceOf(literal), false);
+    assert.equal('array' in literal, false);
+    assert.equal('dimension' in literal, false);
+    assert.throws(() => RuntimeValueCodec.encode(literal), { code: 'MATHJSLAB_VALUE_NOT_SERIALIZABLE' });
+  }
+});
+
+for (const [execution, createRuntime] of [
+  ['local', () => createInProcessMathJSLabRuntime()],
+  ['Worker', () => new RemoteMathJSLabRuntime(workerFactory)],
+]) {
+  test(`${execution} preserves codec v1 row/page order, generic cells and decimal precision`, { timeout: 30000 }, async () => {
+    assert.equal(runtimeValueCodecVersion, 1);
+    const runtime = createRuntime();
+    const data = async (session, source) => {
+      const result = await session.execute(source);
+      assert.equal(result.status, 'success', result.diagnostics.map((item) => item.message).join('\n'));
+      const output = result.outputs.find((item) => item.type === 'data');
+      assert.ok(output, 'Expected encoded runtime data');
+      return output.value;
+    };
+    try {
+      for (const engine of ['number', 'decimal']) {
+        const session = await runtime.createSession({ numeric: { engine, ...(engine === 'decimal' ? { complex: { precision: 40 } } : {}) } });
+        const matrix = await data(session, '[1,2;3,4]');
+        assert.equal(matrix.type, 'array');
+        assert.deepEqual(matrix.dimensions, [2, 2]);
+        assert.deepEqual(Array.from(matrix.packed.real), [1, 2, 3, 4]);
+        const materialized = RuntimeValueCodec.decode(matrix);
+        assert.equal(MultiArray.isInstanceOf(materialized), true);
+        assert.deepEqual(
+          materialized.array.map((value) => Complex.realToNumber(value)),
+          [1, 3, 2, 4],
+        );
+        assert.equal(Array.isArray(JSON.parse(JSON.stringify(materialized)).array[0]), false);
+        assert.deepEqual(RuntimeValueCodec.encode(materialized), matrix);
+
+        const pages = await data(session, 'reshape(1:12,2,3,2)');
+        assert.deepEqual(pages.dimensions, [2, 3, 2]);
+        assert.deepEqual(Array.from(pages.packed.real), [1, 3, 5, 2, 4, 6, 7, 9, 11, 8, 10, 12]);
+        const decodedPages = RuntimeValueCodec.decode(pages);
+        assert.deepEqual(
+          decodedPages.array.map((value) => Complex.realToNumber(value)),
+          Array.from({ length: 12 }, (_value, index) => index + 1),
+        );
+
+        const cell = await data(session, '{1,"label";[2,3],struct("k",4)}');
+        assert.equal(cell.cell, true);
+        assert.deepEqual(
+          cell.values.map((value) => value.type),
+          ['complex', 'char', 'array', 'structure'],
+        );
+        assert.equal(cell.values[1].value, 'label');
+        assert.deepEqual(Array.from(cell.values[2].packed.real), [2, 3]);
+        assert.equal(cell.values[3].fields.k.real, '4');
+
+        if (engine === 'decimal') {
+          const decimal = '1.23456789012345678901234567890123456789';
+          const precise = await data(session, `[${decimal},2;3,4]`);
+          assert.equal(precise.packed, undefined);
+          assert.deepEqual(
+            precise.values.map((value) => value.real),
+            [decimal, '2', '3', '4'],
+          );
+          const difference = await data(session, 'A=[9007199254740993,2;3,4]; A(1)-9007199254740992');
+          assert.equal(difference.real, '1');
+        }
+        await session.reset();
+        assert.equal((await session.execute('A')).status, 'error');
+        await session.dispose();
+      }
+    } finally {
+      await runtime.dispose();
+    }
+  });
+}
 
 test('numeric options are copied, isolated and retained after reset, abort and timeout', { timeout: 30000 }, async () => {
   const numeric = { engine: 'decimal', complex: { precision: 40, precisionCompare: 7 } };

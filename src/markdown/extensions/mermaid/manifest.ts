@@ -3,7 +3,7 @@ import type { MarkdownExtensionManifest } from '../../../MarkdownEngine.js';
 export const mermaidManifest = {
   name: 'mermaid',
   description: 'Mermaid diagrams rendered as SVG.',
-  dependencies: ['mermaid'],
+  dependencies: ['@mermaid-js/mermaid-max', '@mermaid-js/plugin-html-labels'],
   fences: [{ language: 'mermaid', className: 'mermaid', sizing: 'intrinsic' }],
   interactive: true,
   capabilities: ['interactive', 'network', 'wasm'],

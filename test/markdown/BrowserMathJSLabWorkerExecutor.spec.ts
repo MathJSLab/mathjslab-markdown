@@ -62,7 +62,7 @@ const setup = (textEffects = false) => {
 const context: MarkdownDocumentContext = {};
 const statementContext = { ...context, blockIndex: 0, statementIndex: 0 };
 
-describe('MathJSLab 2.10.0 browser adapter', () => {
+describe('MathJSLab 3.0.0 browser adapter', () => {
   test('rejects a stale Worker without numeric acknowledgement and terminates it', async () => {
     const worker = new RuntimeWorker(false, true);
     const executor = createBrowserMathJSLabWorkerExecutor({
@@ -123,6 +123,46 @@ describe('MathJSLab 2.10.0 browser adapter', () => {
       expect(result.outputs?.map((output) => output.type)).toEqual(['mathml']);
       expect(result.outputs?.[0]).toMatchObject({ markup: expect.stringContaining('<mn>2</mn>') });
       expect((await second.execute('v', statementContext)).status).toBe('error');
+    } finally {
+      await executor.dispose?.();
+    }
+  });
+
+  test.each(['number', 'decimal'] as const)('renders matrices, pages and generic cells with the %s backend', async (engine) => {
+    const executor = createBrowserMathJSLabWorkerExecutor({
+      toMathML: String,
+      workerFactory: () => new RuntimeWorker() as unknown as Worker,
+      numeric: { engine, ...(engine === 'decimal' ? { complex: { precision: 40 } } : {}) },
+    });
+    try {
+      const session = await executor.createSession(context);
+      const source = 'A=[1,2;3,4]; C={A,"label"}; A';
+      expect((await session.parse(source, context)).statements).toEqual(['A=[1,2;3,4];', 'C={A,"label"};', 'A']);
+      // Parsing a matrix/cell AST must not create runtime workspace values.
+      expect((await session.execute('A', statementContext)).status).toBe('error');
+      for (const statement of (await session.parse(source, context)).statements) expect((await session.execute(statement, statementContext)).status).toBe('success');
+      for (const [statement, values] of [
+        ['A', ['1', '2', '3', '4']],
+        ['reshape(1:12,2,3,2)', ['1', '3', '5', '2', '4', '6', '1', '7', '9', '11', '8', '10', '12', '2']],
+      ] as const) {
+        const result = await session.execute(statement, statementContext);
+        expect(result.status).toBe('success');
+        expect(result.outputs).toHaveLength(1);
+        const output = result.outputs?.[0];
+        if (output?.type !== 'mathml') throw new Error('Expected runtime MathML');
+        expect(Array.from(output.markup.matchAll(/<mn>(.*?)<\/mn>/g), (match) => match[1])).toEqual(values);
+        expect(result.value).toBeUndefined();
+      }
+      const cell = await session.execute('C', statementContext);
+      expect(cell.status).toBe('success');
+      expect(cell.outputs?.[0]).toMatchObject({ type: 'mathml', markup: expect.stringContaining('label') });
+      if (engine === 'decimal') {
+        const exact = await session.execute('A=[9007199254740993,2;3,4]; A(1)-9007199254740992', statementContext);
+        expect(exact.status).toBe('success');
+        expect(exact.outputs?.[0]).toMatchObject({ type: 'mathml', markup: expect.stringContaining('<mn>1</mn>') });
+      }
+      await session.reset?.();
+      expect((await session.execute('C', statementContext)).status).toBe('error');
     } finally {
       await executor.dispose?.();
     }

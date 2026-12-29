@@ -1,5 +1,16 @@
 # Mermaid in Markdown
 
+The extension uses the official `@mermaid-js/mermaid-max@^13.0.0` renderer
+together with `mermaid@^13.0.0` and `@mermaid-js/plugin-html-labels@^13.0.0`.
+These optional dependencies retain the existing diagram/layout coverage and
+HTML-label behavior after Mermaid's package modularization. Hosts installing
+with `--omit=optional` must install these packages to enable the extension.
+`mermaidExtension()` and Markdown fences keep their public interfaces.
+
+Each extension uses a private Mermaid instance. HTML labels remain enabled by
+default, and frontmatter `config.htmlLabels: false` selects SVG labels without
+changing the extension's strict security configuration.
+
 Mermaid diagrams render with the extension's strict security configuration. For
 [standalone SVG export](../visual-export.md), author diagrams with SVG labels:
 

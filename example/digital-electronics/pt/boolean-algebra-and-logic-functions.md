@@ -363,10 +363,10 @@ ativação quanto sua escrita algébrica.
 
 :::
 
-Na notação algébrica, $+$ designa a disjunção inclusiva, $\cdot$ a conjunção
-e a barra a complementação. Não são operações aritméticas ordinárias:
-na álgebra booleana binária, por exemplo, $1+1=1$. Essas relações motivam a
-definição formal apresentada a seguir.
+Na notação algébrica, $+$ designa a disjunção inclusiva, $\cdot$ a conjunção e
+a barra a complementação. Não são operações aritméticas ordinárias: na álgebra
+booleana binária, por exemplo, $1+1=1$. Essas relações motivam a definição
+formal apresentada a seguir.
 
 ## 3.3. Definição formal da álgebra de Boole {#sec-formal-boolean-algebra}
 
@@ -566,10 +566,11 @@ função, mas diferentes expressões podem definir a mesma aplicação.
 
 :::
 
-As funções **AND** (E), **OR** (OU) e **NOT** (NÃO) formam uma base funcionalmente
-completa. **NAND** isoladamente e **NOR** isoladamente também são bases completas: por
-exemplo, $\bar A=\overline{AA}$ com **NAND**, e $AB=\overline{\bar A+\bar B}$ por
-De Morgan. **XOR** representa a desigualdade entre dois bits; **XNOR**, sua igualdade.
+As funções **AND** (E), **OR** (OU) e **NOT** (NÃO) formam uma base
+funcionalmente completa. **NAND** isoladamente e **NOR** isoladamente também
+são bases completas: por exemplo, $\bar A=\overline{AA}$ com **NAND**, e
+$AB=\overline{\bar A+\bar B}$ por De Morgan. **XOR** representa a desigualdade
+entre dois bits; **XNOR**, sua igualdade.
 
 ### 3.4.1. Funções de comutação e completude funcional {#sec-switching-functions-completeness}
 
@@ -588,11 +589,11 @@ $$
 AB=(A\uparrow B)\uparrow(A\uparrow B). \tag{3.17}
 $$
 
-Analogamente, a operação **NOR** $A\downarrow B=\overline{A+B}$ permite construir
-$\bar A=A\downarrow A$ e $A+B=(A\downarrow B)\downarrow(A\downarrow B)$. Essas
-identidades justificam arquiteturas construídas exclusivamente com uma família
-de portas, sem afirmar que tal implementação seja sempre a mais econômica ou
-rápida.
+Analogamente, a operação **NOR** $A\downarrow B=\overline{A+B}$ permite
+construir $\bar A=A\downarrow A$ e $A+B=(A\downarrow B)\downarrow(A\downarrow
+B)$. Essas identidades justificam arquiteturas construídas exclusivamente com
+uma família de portas, sem afirmar que tal implementação seja sempre a mais
+econômica ou rápida.
 
 ### 3.4.2. Precedência e notação {#sec-boolean-notation}
 
@@ -792,10 +793,10 @@ booleanas: um caminho em série corresponde a um produto lógico, enquanto ramos
 alternativos em paralelo correspondem a uma soma lógica. A ordem e o
 agrupamento dessas associações determinam a função realizada.
 
-Por exemplo, $y=ab+c$ corresponde a dois contatos em série, em paralelo com
-um terceiro; já $y=(a+b)c$ corresponde a dois contatos em paralelo seguidos
-por um terceiro em série. O agrupamento importa: para $(a,b,c)=(0,0,1)$,
-a primeira expressão vale 1 e a segunda, 0.
+Por exemplo, $y=ab+c$ corresponde a dois contatos em série, em paralelo com um
+terceiro; já $y=(a+b)c$ corresponde a dois contatos em paralelo seguidos por um
+terceiro em série. O agrupamento importa: para $(a,b,c)=(0,0,1)$, a primeira
+expressão vale 1 e a segunda, 0.
 
 <!-- prettier-ignore -->
 ::: table Correspondência entre operações e contatos {#tbl-switch-correspondence .full-width}
@@ -895,15 +896,15 @@ aberto e o outro normalmente fechado.
 Uma **porta lógica** é um bloco físico que implementa uma função booleana,
 recebendo sinais elétricos interpretados como 0 ou 1. Em lógica positiva, o
 nível alto corresponde a 1 e o baixo a 0, respeitadas as faixas de tensão
-especificadas pela tecnologia. Portas **AND**, **OR**, **NOT**, **NAND**, **NOR**, **XOR** e **XNOR**
-possuem símbolos convencionais; uma pequena bolha em uma entrada ou saída
-indica inversão lógica. A porta é um elemento de processamento de sinais, não
-um sensor nem um atuador: para interagir com o processo físico, seus níveis
-elétricos precisam ser adaptados às interfaces de entrada e saída. Na
-realização semicondutora, **diodos e transistores** permitem construir funções
-de comutação; nas famílias lógicas modernas, redes de transistores constituem o
-elemento central da implementação. O símbolo de uma porta expressa a função
-lógica, não seu circuito interno.
+especificadas pela tecnologia. Portas **AND**, **OR**, **NOT**, **NAND**,
+**NOR**, **XOR** e **XNOR** possuem símbolos convencionais; uma pequena bolha
+em uma entrada ou saída indica inversão lógica. A porta é um elemento de
+processamento de sinais, não um sensor nem um atuador: para interagir com o
+processo físico, seus níveis elétricos precisam ser adaptados às interfaces de
+entrada e saída. Na realização semicondutora, **diodos e transistores**
+permitem construir funções de comutação; nas famílias lógicas modernas, redes
+de transistores constituem o elemento central da implementação. O símbolo de
+uma porta expressa a função lógica, não seu circuito interno.
 
 <!-- prettier-ignore -->
 ::: definition Porta lógica {#def-logic-gate}
@@ -1158,7 +1159,8 @@ Um **bloco funcional** especifica a relação entre entradas binárias e saída,
 independentemente da tecnologia construtiva. Essa abstração aplica-se a uma
 porta isolada, a uma associação de portas ou a um subsistema.
 
-As portas **AND** (conjunção) e **OR** (disjunção inclusiva) admitem duas ou mais entradas. Para $n\geq2$, suas funções são:
+As portas **AND** (conjunção) e **OR** (disjunção inclusiva) admitem duas ou
+mais entradas. Para $n\geq2$, suas funções são:
 
 $$
 F_{\mathrm{AND}}(a_1,\ldots,a_n)=\prod_{i=1}^{n}a_i=a_1a_2\cdots a_n. \tag{3.23}
@@ -1168,9 +1170,9 @@ $$
 F_{\mathrm{OR}}(a_1,\ldots,a_n)=\sum_{i=1}^{n}a_i=a_1+a_2+\cdots+a_n. \tag{3.24}
 $$
 
-Os símbolos $\prod$ e $\sum$ representam operações booleanas, não
-aritméticas. A **AND** exige todas as entradas iguais a 1; a **OR** exige pelo
-menos uma. A associatividade permite estender ambas as operações. Nas figuras,
+Os símbolos $\prod$ e $\sum$ representam operações booleanas, não aritméticas.
+A **AND** exige todas as entradas iguais a 1; a **OR** exige pelo menos uma. A
+associatividade permite estender ambas as operações. Nas figuras,
 $a,b,\ldots,n$ são rótulos ilustrativos dos terminais; o rótulo $n$ não é a
 contagem das entradas.
 
@@ -1255,7 +1257,9 @@ contagem das entradas.
 
 :::
 
-Na {@ref fig-multiple-input-gate-and}, as entradas intermediárias foram omitidas graficamente por reticências, mas continuam participando da conjunção. Se qualquer entrada valer 0, a saída será 0, independentemente das demais.
+Na {@ref fig-multiple-input-gate-and}, as entradas intermediárias foram
+omitidas graficamente por reticências, mas continuam participando da conjunção.
+Se qualquer entrada valer 0, a saída será 0, independentemente das demais.
 
 <!-- prettier-ignore -->
 ::: figure Bloco funcional OR de múltiplas entradas {#fig-multiple-input-gate-or}
@@ -1338,12 +1342,24 @@ Na {@ref fig-multiple-input-gate-and}, as entradas intermediárias foram omitida
 
 :::
 
-Na {@ref fig-multiple-input-gate-or}, basta uma entrada igual a 1 para que a saída seja 1. Se todas forem 0, a saída será 0. Uma porta física possui uma quantidade determinada de terminais; portanto, o desenho com reticências exprime uma **generalização funcional**, não uma porta de número ilimitado de entradas. Funções com muitas entradas podem ser implementadas por portas apropriadas ou por associações em múltiplos estágios. Embora associativamente equivalentes, essas implementações podem apresentar diferentes atrasos e cargas elétricas.
+Na {@ref fig-multiple-input-gate-or}, basta uma entrada igual a 1 para que a
+saída seja 1. Se todas forem 0, a saída será 0. Uma porta física possui uma
+quantidade determinada de terminais; portanto, o desenho com reticências
+exprime uma **generalização funcional**, não uma porta de número ilimitado de
+entradas. Funções com muitas entradas podem ser implementadas por portas
+apropriadas ou por associações em múltiplos estágios. Embora associativamente
+equivalentes, essas implementações podem apresentar diferentes atrasos e cargas
+elétricas.
 
 ### 3.7.2. Complementação e bolhas de inversão {#sec-inversion-bubbles-and-not}
 
-A operação NÃO (**NOT**) é **unária**: transforma 0 em 1 e 1 em 0. Nos símbolos de portas lógicas, um pequeno círculo, frequentemente denominado **bolha de inversão**, assinala a complementação do sinal lógico no terminal em que aparece. Na saída, a bolha indica que o resultado da operação interna é negado; na entrada, indica que aquela variável é considerada em sua forma complementada antes de participar da operação representada pelo bloco. A localização da bolha é, portanto, parte essencial da especificação funcional.
-
+A operação NÃO (**NOT**) é **unária**: transforma 0 em 1 e 1 em 0. Nos símbolos
+de portas lógicas, um pequeno círculo, frequentemente denominado **bolha de
+inversão**, assinala a complementação do sinal lógico no terminal em que
+aparece. Na saída, a bolha indica que o resultado da operação interna é negado;
+na entrada, indica que aquela variável é considerada em sua forma complementada
+antes de participar da operação representada pelo bloco. A localização da bolha
+é, portanto, parte essencial da especificação funcional.
 
 <!-- prettier-ignore -->
 ::: figure Exemplos de representação da complementação por bolhas de inversão {#fig-original-complementacao}
@@ -1556,18 +1572,18 @@ operação é **unária**, embora sejam utilizados corpos gráficos associados �
 portas **AND** e **OR**. Esses símbolos têm finalidade didática: a conjunção ou
 a disjunção de um único operando devolve o próprio valor, que pode então ser
 complementado pela bolha. Portanto, **não constituem representações
-convencionais de portas **NAND** ou **NOR** de múltiplas entradas**, nem devem ser
-interpretados como portas padronizadas de uma entrada.
+convencionais de portas **NAND** ou **NOR** de múltiplas entradas**, nem devem
+ser interpretados como portas padronizadas de uma entrada.
 
+<!-- prettier-ignore -->
 A representação inferior, triangular, é a forma convencional da porta inversora
-**NOT**, com uma bolha na saída, também apresentada na
-{@ref fig-basic-logic-gates}. Sem a bolha, o triângulo representa um buffer não
+**NOT**, com uma bolha na saída, também apresentada na {@ref fig-basic-logic-gates}. Sem a bolha, o triângulo representa um buffer não
 inversor. A bolha indica inversão lógica, e não um nível absoluto de tensão.
 
 ### 3.7.3. Funções **NAND** e **NOR** de múltiplas entradas {#sec-multi-input-nand-nor}
 
-A porta **NAND** (*NOT AND*, negação da conjunção) complementa a saída de uma
-**AND**; a **NOR** (*NOT OR*, negação da disjunção) complementa a saída de uma
+A porta **NAND** (_NOT AND_, negação da conjunção) complementa a saída de uma
+**AND**; a **NOR** (_NOT OR_, negação da disjunção) complementa a saída de uma
 **OR**. Para $n$ entradas, suas expressões são
 
 $$
@@ -1579,8 +1595,8 @@ F_{\mathrm{NOR}}=\overline{a_1+a_2+\cdots+a_n}=\bar a_1\bar a_2\cdots\bar a_n. \
 $$
 
 Pelas **leis generalizadas de De Morgan**, a **NAND** fornece 0 apenas quando
-todas as entradas valem 1; a **NOR** fornece 1 apenas quando todas valem 0.
-Em ambos os símbolos, a bolha na saída representa a complementação.
+todas as entradas valem 1; a **NOR** fornece 1 apenas quando todas valem 0. Em
+ambos os símbolos, a bolha na saída representa a complementação.
 
 <!-- prettier-ignore -->
 ::: figure Bloco NAND de múltiplas entradas {#fig-original-bloco-nand}
@@ -1669,7 +1685,9 @@ Em ambos os símbolos, a bolha na saída representa a complementação.
 
 :::
 
-A {@ref fig-original-bloco-nand} apresenta uma **NAND** de múltiplas entradas. Note que a função NÃO E **não** é a conjunção dos complementos: $\overline{ab}$ e $\bar a\bar b$ possuem tabelas-verdade diferentes.
+A {@ref fig-original-bloco-nand} apresenta uma **NAND** de múltiplas entradas.
+Note que a função NÃO E **não** é a conjunção dos complementos: $\overline{ab}$
+e $\bar a\bar b$ possuem tabelas-verdade diferentes.
 
 <!-- prettier-ignore -->
 ::: figure Bloco NOR de múltiplas entradas {#fig-original-bloco-nor}
@@ -1758,11 +1776,22 @@ A {@ref fig-original-bloco-nand} apresenta uma **NAND** de múltiplas entradas. 
 
 :::
 
-A {@ref fig-original-bloco-nor} representa a função **NOR**. A identidade $\overline{a+b}=\bar a\bar b$ explicita que negar uma disjunção equivale a exigir simultaneamente a falsidade de todas as condições. Essas relações sustentam as transformações de circuitos realizadas pela técnica de deslocamento de bolhas, desde que se apliquem as leis de De Morgan a **todos** os terminais pertinentes.
+A {@ref fig-original-bloco-nor} representa a função **NOR**. A identidade
+$\overline{a+b}=\bar a\bar b$ explicita que negar uma disjunção equivale a
+exigir simultaneamente a falsidade de todas as condições. Essas relações
+sustentam as transformações de circuitos realizadas pela técnica de
+deslocamento de bolhas, desde que se apliquem as leis de De Morgan a **todos**
+os terminais pertinentes.
 
 ### 3.7.4. Entradas complementadas e equivalências simbólicas {#sec-complemented-input-gate-equivalences}
 
-Além de negar a saída de um bloco, é possível complementar individualmente uma ou mais de suas entradas. O símbolo gráfico resultante expressa diretamente uma função composta, dispensando a representação de inversores separados quando a convenção gráfica for suficientemente clara. A interpretação deve seguir uma ordem lógica: identificar as entradas complementadas, aplicar a operação indicada pelo corpo do bloco e, finalmente, complementar a saída se houver uma bolha nesse terminal.
+Além de negar a saída de um bloco, é possível complementar individualmente uma
+ou mais de suas entradas. O símbolo gráfico resultante expressa diretamente uma
+função composta, dispensando a representação de inversores separados quando a
+convenção gráfica for suficientemente clara. A interpretação deve seguir uma
+ordem lógica: identificar as entradas complementadas, aplicar a operação
+indicada pelo corpo do bloco e, finalmente, complementar a saída se houver uma
+bolha nesse terminal.
 
 <!-- prettier-ignore -->
 ::: figure Exemplos de funções derivadas com entradas complementadas {#fig-original-funcoes-derivadas}
@@ -1940,16 +1969,19 @@ Além de negar a saída de um bloco, é possível complementar individualmente u
 :::
 
 Na {@ref fig-original-funcoes-derivadas}, as funções são $F_1=a\bar b$,
-$F_2=a+\bar b$, $F_3=\overline{a\bar b}=\bar a+b$ e
-$F_4=\overline{\bar a+b}=a\bar b$. Assim, $F_1$ e $F_4$ são equivalentes
-por De Morgan, embora empreguem corpos gráficos diferentes. A transformação
-entre símbolos **AND** e **OR** exige ajustar também as polaridades das
-entradas e da saída; ela preserva a função estática, não necessariamente os
-tempos de propagação ou outras propriedades físicas.
+$F_2=a+\bar b$, $F_3=\overline{a\bar b}=\bar a+b$ e $F_4=\overline{\bar
+a+b}=a\bar b$. Assim, $F_1$ e $F_4$ são equivalentes por De Morgan, embora
+empreguem corpos gráficos diferentes. A transformação entre símbolos **AND** e
+**OR** exige ajustar também as polaridades das entradas e da saída; ela
+preserva a função estática, não necessariamente os tempos de propagação ou
+outras propriedades físicas.
 
 ### 3.7.5. **XOR** e **XNOR**: exclusão e coincidência {#sec-xor-xnor-coincidence}
 
-A operação **OU exclusivo** (**XOR**) de duas entradas fornece 1 quando os valores de entrada **diferem**. Ela pode ser obtida pela soma booleana de dois mintermos mutuamente exclusivos, cada qual representando uma das combinações desiguais.
+A operação **OU exclusivo** (**XOR**) de duas entradas fornece 1 quando os
+valores de entrada **diferem**. Ela pode ser obtida pela soma booleana de dois
+mintermos mutuamente exclusivos, cada qual representando uma das combinações
+desiguais.
 
 <!-- prettier-ignore -->
 ::: figure Função XOR (OU exclusivo) {#fig-original-xor}
@@ -2029,11 +2061,25 @@ A operação **OU exclusivo** (**XOR**) de duas entradas fornece 1 quando os val
 
 :::
 
-Na {@ref fig-original-xor}, a linha curva adicional junto às entradas distingue graficamente **XOR** de **OR**. O uso de **XOR** é frequente em comparadores de desigualdade, circuitos aritméticos e mecanismos de verificação de paridade. A expressão “apenas uma entrada é 1” caracteriza especificamente a **XOR** de duas entradas: para mais de duas entradas, a generalização associativa de **XOR** vale 1 quando há uma **quantidade ímpar** de entradas iguais a 1, não necessariamente apenas uma.
+Na {@ref fig-original-xor}, a linha curva adicional junto às entradas distingue
+graficamente **XOR** de **OR**. O uso de **XOR** é frequente em comparadores de
+desigualdade, circuitos aritméticos e mecanismos de verificação de paridade. A
+expressão “apenas uma entrada é 1” caracteriza especificamente a **XOR** de
+duas entradas: para mais de duas entradas, a generalização associativa de
+**XOR** vale 1 quando há uma **quantidade ímpar** de entradas iguais a 1, não
+necessariamente apenas uma.
 
-A função **coincidência**, ou **equivalência lógica**, fornece 1 quando os dois valores são iguais. Na nomenclatura atual de portas, é denominada **XNOR** (*exclusive NOR*), isto é, o complemento de **XOR**. Sua expressão algébrica e seu símbolo convencional de equivalência são mostrados na saída do bloco na {@ref fig-original-coincidencia}.
+A função **coincidência**, ou **equivalência lógica**, fornece 1 quando os dois
+valores são iguais. Na nomenclatura atual de portas, é denominada **XNOR**
+(_exclusive NOR_), isto é, o complemento de **XOR**. Sua expressão algébrica e
+seu símbolo convencional de equivalência são mostrados na saída do bloco na
+{@ref fig-original-coincidencia}.
 
-A notação $\odot$ será empregada neste capítulo para a coincidência de **duas entradas**. Ela é uma convenção algébrica útil, mas não é universal: outros textos usam $\overline{a\oplus b}$, $a\leftrightarrow b$ ou símbolos próprios para **XNOR**. Convém declarar a convenção sempre que houver risco de ambiguidade.
+A notação $\odot$ será empregada neste capítulo para a coincidência de **duas
+entradas**. Ela é uma convenção algébrica útil, mas não é universal: outros
+textos usam $\overline{a\oplus b}$, $a\leftrightarrow b$ ou símbolos próprios
+para **XNOR**. Convém declarar a convenção sempre que houver risco de
+ambiguidade.
 
 <!-- prettier-ignore -->
 ::: figure Função XNOR (coincidência) {#fig-original-coincidencia}
@@ -2113,17 +2159,20 @@ A notação $\odot$ será empregada neste capítulo para a coincidência de **du
 
 :::
 
-Na {@ref fig-original-coincidencia}, a bolha na saída do símbolo **XOR** indica a complementação do resultado, característica da **XNOR**. Para $a=b=0$ ou $a=b=1$, a saída é 1; para $a\ne b$, é 0. Portanto, a função coincidência é a negação lógica da desigualdade.
+Na {@ref fig-original-coincidencia}, a bolha na saída do símbolo **XOR** indica
+a complementação do resultado, característica da **XNOR**. Para $a=b=0$ ou
+$a=b=1$, a saída é 1; para $a\ne b$, é 0. Portanto, a função coincidência é a
+negação lógica da desigualdade.
 
 <!-- prettier-ignore -->
 ::: table Comparação das funções XOR e XNOR de duas entradas {#tbl-xor-xnor-coincidence .full-width}
 
 | $a$ | $b$ | $a\oplus b$ | $a\odot b$ |
-| :-: | :-: | :------------: | :-----------: |
-|  0  |  0  |       0        |       1       |
-|  0  |  1  |       1        |       0       |
-|  1  |  0  |       1        |       0       |
-|  1  |  1  |       0        |       1       |
+| :-: | :-: | :---------: | :--------: |
+|  0  |  0  |      0      |     1      |
+|  0  |  1  |      1      |     0      |
+|  1  |  0  |      1      |     0      |
+|  1  |  1  |      0      |     1      |
 
 :::
 
@@ -2135,7 +2184,11 @@ valores distintos.
 <!-- prettier-ignore -->
 ::: exercise Equivalência entre **XOR** e coincidência {#ex-xor-xnor-equivalence}
 
-Demonstre, utilizando as leis de De Morgan e a distributividade, que $a\odot b=\overline{a\oplus b}$. Em seguida, confirme a igualdade por uma tabela-verdade e explique por que a interpretação como igualdade entre entradas não se generaliza diretamente para uma cadeia de **XNOR** com três ou mais entradas.
+Demonstre, utilizando as leis de De Morgan e a distributividade, que $a\odot
+b=\overline{a\oplus b}$. Em seguida, confirme a igualdade por uma
+tabela-verdade e explique por que a interpretação como igualdade entre entradas
+não se generaliza diretamente para uma cadeia de **XNOR** com três ou mais
+entradas.
 
 :::
 
@@ -2146,13 +2199,13 @@ funcional** quando as entradas representam as mesmas condições. Contudo, a
 porta eletrônica não é necessariamente composta por interruptores mecânicos
 ligados em série; sua implementação interna pode utilizar redes de
 transistores, inversões intermediárias e outras topologias. Analogamente, o
-arranjo paralelo de contatos e a porta **OR** são equivalentes em lógica, mas não
-em constituição física.
+arranjo paralelo de contatos e a porta **OR** são equivalentes em lógica, mas
+não em constituição física.
 
-A implementação de $y=ab+c$ por portas é uma **AND** alimentando uma **OR** juntamente
-com $c$. A mesma função pode ser implementada com **NAND** e inversões adequadas.
-Essa transformação preserva a tabela-verdade, mas pode alterar número de
-componentes, fan-out, consumo, atraso e riscos de transição.
+A implementação de $y=ab+c$ por portas é uma **AND** alimentando uma **OR**
+juntamente com $c$. A mesma função pode ser implementada com **NAND** e
+inversões adequadas. Essa transformação preserva a tabela-verdade, mas pode
+alterar número de componentes, fan-out, consumo, atraso e riscos de transição.
 
 <!-- prettier-ignore -->
 ::: figure Realização por portas da função $y=ab+c$ {#fig-gates-sop-example}
@@ -2258,16 +2311,17 @@ booleanas, não uma garantia de compatibilidade entre dispositivos. Uma saída d
 porta não pode, em geral, alimentar diretamente a bobina de uma válvula
 solenóide, um motor ou uma carga de potência: são necessários estágios de
 acionamento, proteção e, conforme a aplicação, isolamento. Tampouco a
-realização de uma função apenas com **NAND** ou **NOR** assegura o comportamento seguro
-de um sistema diante de perda de energia ou falha de um sensor.
+realização de uma função apenas com **NAND** ou **NOR** assegura o
+comportamento seguro de um sistema diante de perda de energia ou falha de um
+sensor.
 
 #### 3.7.7.1. Demonstração construtiva da universalidade
 
 Uma família de portas é **funcionalmente completa** quando permite construir
 qualquer função booleana finita. A afirmação de universalidade de **NAND** e
 **NOR** pode ser demonstrada sem pressupor uma tecnologia de fabricação.
-Definindo $a\uparrow b=\overline{ab}$ e
-$a\downarrow b=\overline{a+b}$, obtemos, exclusivamente com **NAND**,
+Definindo $a\uparrow b=\overline{ab}$ e $a\downarrow b=\overline{a+b}$,
+obtemos, exclusivamente com **NAND**,
 
 $$
 \begin{aligned}
@@ -2290,8 +2344,8 @@ $$
 Como toda função booleana finita admite uma forma canônica em termos de
 complementação, conjunção e disjunção, essas construções demonstram a
 universalidade das duas famílias. A ligação das duas entradas de uma porta
-**NAND** ou **NOR** ao mesmo sinal é uma realização válida da inversão; não
-se trata de uma porta convencional de uma entrada.
+**NAND** ou **NOR** ao mesmo sinal é uma realização válida da inversão; não se
+trata de uma porta convencional de uma entrada.
 
 Considere $f=ab+c$. Pela lei de De Morgan,
 
@@ -2300,10 +2354,9 @@ f=ab+c=\overline{\overline{ab}\,\bar c}.\tag{3.29}
 $$
 
 Essa realização utiliza três portas **NAND** de duas entradas: a primeira
-produz $\overline{ab}$; a segunda, com entradas unidas em $c$, produz
-$\bar c$; e a terceira combina os dois resultados. A construção não
-assegura menor área ou atraso em comparação com uma rede que utilize portas
-de tipos diferentes.
+produz $\overline{ab}$; a segunda, com entradas unidas em $c$, produz $\bar c$;
+e a terceira combina os dois resultados. A construção não assegura menor área
+ou atraso em comparação com uma rede que utilize portas de tipos diferentes.
 
 A realização do circuito na {@ref fig-gates-sop-example} pode ser feita somente
 com portas **NAND** de acordo com a {@ref fig-ansi-nand-network}.
@@ -2514,9 +2567,9 @@ participam da determinação dos comandos.
 
 ### 3.7.10. Convenções de representação e sinais ativos em nível baixo {#sec-logic-gate-symbol-conventions}
 
-Os símbolos distintivos de portas lógicas, frequentemente associados à
-tradição ANSI/IEEE, diferem das representações funcionais retangulares da
-família IEC 60617. Ambos descrevem operações e terminais, mas não especificam
+Os símbolos distintivos de portas lógicas, frequentemente associados à tradição
+ANSI/IEEE, diferem das representações funcionais retangulares da família
+IEC 60617. Ambos descrevem operações e terminais, mas não especificam
 necessariamente a topologia interna do dispositivo. A escolha da simbologia
 deve ser coerente em todo o projeto.
 
@@ -2526,18 +2579,17 @@ deste capítulo para assinalar a extremidade de um condutor, nem com o ponto
 preenchido de junção elétrica. Na entrada, a bolha indica polaridade
 complementada; na saída, indica complementação da função do corpo da porta.
 
-Um sinal **ativo em nível baixo** corresponde a uma condição afirmada quando
-o nível lógico é 0. Pode ser identificado por uma barra sobre o nome ou por
+Um sinal **ativo em nível baixo** corresponde a uma condição afirmada quando o
+nível lógico é 0. Pode ser identificado por uma barra sobre o nome ou por
 sufixos como `_n`, desde que a convenção seja declarada. Por exemplo,
-$\overline{RESET}$ designa usualmente uma entrada de reinicialização ativa
-em nível baixo; isso não implica que todo o circuito utilize lógica negativa.
+$\overline{RESET}$ designa usualmente uma entrada de reinicialização ativa em
+nível baixo; isso não implica que todo o circuito utilize lógica negativa.
 
-Na interpretação de esquemas, é necessário distinguir cruzamentos de
-condutores de junções, identificar a direção convencionada do fluxo de
-sinais, verificar o número de entradas efetivas e consultar a documentação
-para pinagem, alimentação e compatibilidade elétrica. A associação abstrata
-de uma entrada ao valor constante 0 ou 1 não dispensa uma ligação física
-adequada.
+Na interpretação de esquemas, é necessário distinguir cruzamentos de condutores
+de junções, identificar a direção convencionada do fluxo de sinais, verificar o
+número de entradas efetivas e consultar a documentação para pinagem,
+alimentação e compatibilidade elétrica. A associação abstrata de uma entrada ao
+valor constante 0 ou 1 não dispensa uma ligação física adequada.
 
 <!-- prettier-ignore -->
 ::: table Convenções funcionais de identificação das portas {#tbl-gate-notations .full-width}
@@ -2556,8 +2608,8 @@ adequada.
 
 ### 3.7.11. Síntese de funções e redes de portas {#sec-logic-gate-synthesis}
 
-Uma especificação combinacional pode ser fornecida por uma tabela-verdade,
-por uma expressão booleana ou por uma descrição funcional inequívoca. Sua
+Uma especificação combinacional pode ser fornecida por uma tabela-verdade, por
+uma expressão booleana ou por uma descrição funcional inequívoca. Sua
 realização direta associa operadores a portas e conecta as saídas
 intermediárias conforme a precedência das operações. A correção da função
 resultante deve ser verificada independentemente da topologia escolhida.
@@ -2568,10 +2620,10 @@ $$
 f(a,b,c)=\bar a b+ac.\tag{3.32}
 $$
 
-Quando $a=0$, a saída é $b$; quando $a=1$, a saída é $c$. Trata-se da função
-de um multiplexador 2:1, que pode ser construída com uma porta **NOT**, duas
-portas **AND** e uma porta **OR**, ou com um bloco funcional específico.
-A tabela seguinte enumera as oito combinações possíveis.
+Quando $a=0$, a saída é $b$; quando $a=1$, a saída é $c$. Trata-se da função de
+um multiplexador 2:1, que pode ser construída com uma porta **NOT**, duas
+portas **AND** e uma porta **OR**, ou com um bloco funcional específico. A
+tabela seguinte enumera as oito combinações possíveis.
 
 <!-- prettier-ignore -->
 ::: table Tabela-verdade da função combinacional com três entradas {#tbl-mux-function .full-width}
@@ -2589,7 +2641,8 @@ A tabela seguinte enumera as oito combinações possíveis.
 
 :::
 
-Uma representação por portas, sem pressupor um circuito integrado específico, é apresentada a seguir.
+Uma representação por portas, sem pressupor um circuito integrado específico, é
+apresentada a seguir.
 
 <!-- prettier-ignore -->
 ::: figure Rede inversora, AND e OR para a função seletora de dados {#fig-ansi-mux-network}
@@ -2839,11 +2892,11 @@ correspondente utiliza três produtos e uma disjunção de três entradas.
 
 ### 3.7.12. Redes multiníveis, fatoração e profundidade lógica {#sec-logic-multilevel-networks}
 
-A **profundidade lógica** de um caminho corresponde ao número de estágios
-de portas atravessados entre uma entrada e uma saída, sem contar conexões
-ideais. A associatividade permite realizar funções de muitas entradas com
-portas em cascata ou árvores equilibradas. Essas topologias são
-logicamente equivalentes, mas podem ter profundidades e cargas distintas.
+A **profundidade lógica** de um caminho corresponde ao número de estágios de
+portas atravessados entre uma entrada e uma saída, sem contar conexões ideais.
+A associatividade permite realizar funções de muitas entradas com portas em
+cascata ou árvores equilibradas. Essas topologias são logicamente equivalentes,
+mas podem ter profundidades e cargas distintas.
 
 A distributividade fornece um exemplo simples de fatoração:
 
@@ -2851,11 +2904,11 @@ $$
 ab+ac=a(b+c).\tag{3.34}
 $$
 
-A forma não fatorada exige duas portas **AND** e uma **OR**; a fatorada
-exige uma **OR** e uma **AND**, admitindo apenas portas de duas entradas.
-Ambas têm profundidade máxima de dois níveis, mas diferem na quantidade de
-portas e nas condições de carregamento. Menor número de portas não implica
-necessariamente menor atraso, consumo ou área após a implementação física.
+A forma não fatorada exige duas portas **AND** e uma **OR**; a fatorada exige
+uma **OR** e uma **AND**, admitindo apenas portas de duas entradas. Ambas têm
+profundidade máxima de dois níveis, mas diferem na quantidade de portas e nas
+condições de carregamento. Menor número de portas não implica necessariamente
+menor atraso, consumo ou área após a implementação física.
 
 <!-- prettier-ignore -->
 ::: table Comparação funcional de duas redes equivalentes {#tbl-network-comparison .full-width}
@@ -2870,18 +2923,18 @@ necessariamente menor atraso, consumo ou área após a implementação física.
 
 :::
 
-Quando um sinal se divide em caminhos e volta a participar da mesma
-função, ocorre **reconvergência**. Diferenças entre os atrasos desses caminhos
-podem produzir pulsos transitórios ausentes da tabela-verdade estática.
-A análise desses riscos exige um modelo temporal além da álgebra booleana.
+Quando um sinal se divide em caminhos e volta a participar da mesma função,
+ocorre **reconvergência**. Diferenças entre os atrasos desses caminhos podem
+produzir pulsos transitórios ausentes da tabela-verdade estática. A análise
+desses riscos exige um modelo temporal além da álgebra booleana.
 
 ### 3.7.13. Atraso de propagação e diagramas temporais {#sec-logic-gate-propagation}
 
-No modelo booleano ideal, a saída acompanha instantaneamente a função
-das entradas. Em um dispositivo físico, a resposta apresenta **atraso de
+No modelo booleano ideal, a saída acompanha instantaneamente a função das
+entradas. Em um dispositivo físico, a resposta apresenta **atraso de
 propagação**, que depende da transição, da carga, da alimentação e da
-temperatura. Convencionalmente distinguem-se os atrasos associados à subida
-e à descida da saída:
+temperatura. Convencionalmente distinguem-se os atrasos associados à subida e à
+descida da saída:
 
 $$
 \begin{aligned}
@@ -2890,18 +2943,18 @@ t_{PHL}&=t(\text{saída em descida})-t(\text{entrada correspondente}).
 \end{aligned}\tag{3.35}
 $$
 
-As referências de medição são especificadas na documentação técnica; não
-se deve supor $t_{PLH}=t_{PHL}$. Para um caminho com $k$ estágios, uma
-estimativa inicial, condicionada ao modelo de carga e às transições, é
+As referências de medição são especificadas na documentação técnica; não se
+deve supor $t_{PLH}=t_{PHL}$. Para um caminho com $k$ estágios, uma estimativa
+inicial, condicionada ao modelo de carga e às transições, é
 
 $$
 t_{\mathrm{caminho}}\approx\sum_{i=1}^{k}t_{p,i}.\tag{3.36}
 $$
 
-Um **diagrama temporal** representa valores lógicos ao longo do tempo.
-É útil para examinar sequências, atrasos e pulsos, mas não substitui uma
-forma de onda analógica medida ou uma simulação elétrica caracterizada.
-O exemplo a seguir contrasta a inversão ideal com uma resposta atrasada.
+Um **diagrama temporal** representa valores lógicos ao longo do tempo. É útil
+para examinar sequências, atrasos e pulsos, mas não substitui uma forma de onda
+analógica medida ou uma simulação elétrica caracterizada. O exemplo a seguir
+contrasta a inversão ideal com uma resposta atrasada.
 
 <!-- prettier-ignore -->
 ::: definition Diagrama temporal {#def-timing-diagram}
@@ -2934,25 +2987,25 @@ $$
 
 Se $b=c=1$, o valor lógico de $f$ deve permanecer em 1 durante qualquer
 comutação de $a$. Entretanto, em uma rede física, o produto $ab$ pode
-desativar-se antes que $\bar a c$ se ative, causando um pulso indesejado
-de nível baixo: um **risco estático de nível alto**. O termo de consenso
-permite uma realização equivalente:
+desativar-se antes que $\bar a c$ se ative, causando um pulso indesejado de
+nível baixo: um **risco estático de nível alto**. O termo de consenso permite
+uma realização equivalente:
 
 $$
 f=ab+\bar a c+bc.\tag{3.38}
 $$
 
-Sob as hipóteses de uma rede combinacional de duas camadas e mudança de
-uma entrada por vez, o termo $bc$ mantém um caminho ativo durante a
-comutação considerada, eliminando esse risco específico. A identidade
-booleana não assegura, por si só, ausência de riscos em topologias gerais.
+Sob as hipóteses de uma rede combinacional de duas camadas e mudança de uma
+entrada por vez, o termo $bc$ mantém um caminho ativo durante a comutação
+considerada, eliminando esse risco específico. A identidade booleana não
+assegura, por si só, ausência de riscos em topologias gerais.
 
 ### 3.7.14. Descrições HDL e verificação funcional {#sec-logic-gate-hdl}
 
-As funções das portas também podem ser descritas por linguagens de
-descrição de hardware (HDL), independentemente do dispositivo de destino.
-O exemplo em Verilog especifica as sete operações elementares; os operadores
-utilizados são operadores bit a bit para sinais de um bit.
+As funções das portas também podem ser descritas por linguagens de descrição de
+hardware (HDL), independentemente do dispositivo de destino. O exemplo em
+Verilog especifica as sete operações elementares; os operadores utilizados são
+operadores bit a bit para sinais de um bit.
 
 ```verilog
 module portas_basicas(input wire a, b,
@@ -2970,9 +3023,9 @@ endmodule
 
 Uma descrição HDL não constitui, por si só, uma simulação nem um esquema
 elétrico: sua verificação requer estímulos e um simulador, e sua realização
-física depende de síntese e tecnologia adequadas. Um desenho TikZ, uma
-netlist, um módulo HDL e um registro VCD representam informações distintas
-e não são formatos intercambiáveis.
+física depende de síntese e tecnologia adequadas. Um desenho TikZ, uma netlist,
+um módulo HDL e um registro VCD representam informações distintas e não são
+formatos intercambiáveis.
 
 ## 3.8. Equivalência das representações {#sec-equivalence-of-representations}
 
@@ -3001,8 +3054,8 @@ A {@ref fig-logic-representations} compara seis representações das operações
 **AND**, **OR**, **XOR** e **NOT**: diagramas de Venn, tabelas proposicionais,
 tabelas booleanas, contatos, portas e expressões de programação. Cada linha
 preserva a função-verdade, embora varie a natureza dos objetos e as hipóteses
-de realização. Nos contatos, importa a continuidade elétrica; nas portas,
-a relação entre níveis lógicos em regime estável.
+de realização. Nos contatos, importa a continuidade elétrica; nas portas, a
+relação entre níveis lógicos em regime estável.
 
 <!-- prettier-ignore -->
 ::: figure Correspondência entre operações de conjuntos, lógica proposicional, álgebra booleana, circuitos com contatos, circuitos digitais e programação {#fig-logic-representations}
@@ -3522,8 +3575,8 @@ Considere a condição "A ocorre e B não ocorre". Suas representações são:
 - **Álgebra binária:** $a\bar b$.
 - **Contatos:** contato normalmente aberto comandado por $a$ em série com
   contato normalmente fechado comandado por $b$.
-- **Portas:** saída de uma porta **NOT** aplicada a $b$, combinada com $a$ em uma
-  porta **AND**.
+- **Portas:** saída de uma porta **NOT** aplicada a $b$, combinada com $a$ em
+  uma porta **AND**.
 
 Para todo $\omega$, vale
 
@@ -3729,14 +3782,14 @@ pneumáticos.
 
 Na leitura idealizada da figura, a conexão em série exige que ambos os
 comutadores habilitem a passagem; os ramos paralelos admitem caminhos
-alternativos. Contudo, a associação paralela de vias de fluido **não constitui, por si só, uma
-porta OR pneumática ou hidráulica universal**. Conforme as pressões e
-os estados das fontes, pode haver retorno de fluxo, comunicação indesejada
-entre ramos ou interferência entre comandos. Elementos de retenção, válvulas
-seletoras (_shuttle valves_) e arquiteturas específicas podem ser necessários
-para obter uma função OU de sinais de pressão. Da mesma forma, a implementação
-de NÃO pode exigir uma válvula 3/2 com alimentação e escape apropriados; não
-basta inverter graficamente uma seta de escoamento.
+alternativos. Contudo, a associação paralela de vias de fluido **não constitui,
+por si só, uma porta OR pneumática ou hidráulica universal**. Conforme as
+pressões e os estados das fontes, pode haver retorno de fluxo, comunicação
+indesejada entre ramos ou interferência entre comandos. Elementos de retenção,
+válvulas seletoras (_shuttle valves_) e arquiteturas específicas podem ser
+necessários para obter uma função OU de sinais de pressão. Da mesma forma, a
+implementação de NÃO pode exigir uma válvula 3/2 com alimentação e escape
+apropriados; não basta inverter graficamente uma seta de escoamento.
 
 A analogia se aplica à **condição de passagem em regime especificado**, não à
 igualdade de vazões, pressões, forças, velocidades ou tempos de resposta.
@@ -3852,8 +3905,8 @@ A correspondência **conjuntos de estados → condições proposicionais → fun
 booleanas → contatos ou portas** depende de interpretações explícitas:
 pertencimento, valoração, codificação binária e convenções elétricas. Em
 automação, integra-se à cadeia **processo físico → sensor → interpretação do
-sinal → decisão lógica → interface de potência → atuador → processo físico**.
-A tabela-verdade verifica a decisão lógica, mas não descreve integralmente o
+sinal → decisão lógica → interface de potência → atuador → processo físico**. A
+tabela-verdade verifica a decisão lógica, mas não descreve integralmente o
 processo físico.
 
 Em aplicações reais, a lógica combinacional estática não descreve memória,
@@ -3898,8 +3951,8 @@ Conjuntos de estados, proposições e funções booleanas compartilham operaçõ
 correspondentes de interseção/conjunção, união/disjunção e complemento/negação.
 A álgebra de Boole formaliza essas relações; as formas canônicas permitem
 sintetizar funções a partir de tabelas-verdade e as identidades permitem
-transformá-las sem alterar seus resultados. Contatos e portas implementam
-essas funções sob convenções explícitas. Na automação, sensores, controladores,
+transformá-las sem alterar seus resultados. Contatos e portas implementam essas
+funções sob convenções explícitas. Na automação, sensores, controladores,
 interfaces de potência e atuadores conectam a decisão lógica ao processo
 físico; Ladder e circuitos fluídicos oferecem outras representações, com
 hipóteses próprias de operação.

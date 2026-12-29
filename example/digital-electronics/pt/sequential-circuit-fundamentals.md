@@ -347,8 +347,8 @@ simbologia ou na folha de dados.
 A tabela apresenta uma convenção comum, não uma regra universal para todos os
 componentes. A liberação de uma entrada assíncrona próxima à borda ativa pode
 violar requisitos de **recuperação** e **remoção** (_recovery_ e _removal_), a
-serem estudados no Capítulo 9. Por isso, o acionamento e a liberação de
-_reset_ devem ser projetados com atenção especial.
+serem estudados no Capítulo 9. Por isso, o acionamento e a liberação de _reset_
+devem ser projetados com atenção especial.
 
 ## 8.9. Equações características e tabelas de excitação {#sec-sequential-characteristic-excitation}
 

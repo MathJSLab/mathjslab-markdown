@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 import { serveStatic } from '../hdl-browser/static-server.mjs';
+import { launchBrowser } from './launchBrowser.mjs';
 
 const update = process.argv.includes('--update');
 const visual = update || process.argv.includes('--visual');
@@ -56,7 +57,7 @@ const compare = async (page, name, locator) => {
 const server = await serveStatic();
 let browser;
 try {
-  browser = await chromium.launch();
+  browser = await launchBrowser(chromium);
   const page = await browser.newPage({ viewport: { width: 960, height: 720 }, deviceScaleFactor: 1, colorScheme: 'light', reducedMotion: 'reduce' });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -342,9 +343,28 @@ try {
     for (const property of ['fill', 'stroke', 'stroke-width']) {
       if (standaloneNode?.getAttribute(property) !== getComputedStyle(liveNode).getPropertyValue(property)) throw new Error('Mermaid export lost computed ' + property);
     }
-    const arrow = exported.querySelector('[marker-end^="url(#"]');
-    const marker = arrow?.getAttribute('marker-end').slice(5, -1);
-    if (!marker || exported.getElementById(marker)?.localName !== 'marker') throw new Error('Mermaid export lost the arrowhead');
+    // Mermaid 13 draws arrowheads directly instead of referring to <marker> defs.
+    const liveArrowheads = Array.from(liveDiagram.querySelectorAll('path.marker'));
+    const standaloneArrowheads = Array.from(exported.querySelectorAll('path.marker'));
+    if (!liveArrowheads.length || standaloneArrowheads.length !== liveArrowheads.length) throw new Error('Mermaid export lost the arrowhead');
+    for (const [index, liveArrowhead] of liveArrowheads.entries()) {
+      const standaloneArrowhead = standaloneArrowheads[index];
+      const geometry = liveArrowhead.getAttribute('d');
+      const paint = getComputedStyle(liveArrowhead);
+      if (!geometry || standaloneArrowhead.getAttribute('d') !== geometry) throw new Error('Mermaid export changed the arrowhead geometry');
+      if ((paint.fill === 'none' && paint.stroke === 'none') || Number(paint.opacity) <= 0 || paint.visibility !== 'visible') throw new Error('Mermaid arrowhead is not visible');
+      for (const property of ['fill', 'stroke', 'opacity', 'visibility']) {
+        if (standaloneArrowhead.getAttribute(property) !== paint.getPropertyValue(property)) throw new Error('Mermaid export lost arrowhead ' + property);
+      }
+    }
+    for (const arrow of exported.querySelectorAll('[marker-start], [marker-mid], [marker-end]')) {
+      for (const property of ['marker-start', 'marker-mid', 'marker-end']) {
+        const value = arrow.getAttribute(property);
+        if (!value || value === 'none') continue;
+        const reference = /^url\(#([\w:.-]+)\)$/.exec(value);
+        if (!reference || exported.getElementById(reference[1])?.localName !== 'marker') throw new Error('Mermaid export lost a local arrowhead reference');
+      }
+    }
     const titleId = exported.documentElement.getAttribute('aria-labelledby');
     if (exported.getElementById(titleId)?.textContent !== 'Signal path') throw new Error('Mermaid export lost the accessible title');
     if (diagramSVG !== (await diagram.serialize())) throw new Error('Mermaid export changed between reads');

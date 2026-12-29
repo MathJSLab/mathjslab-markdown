@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { serveStatic } from '../hdl-browser/static-server.mjs';
+import { launchBrowser } from './launchBrowser.mjs';
 
 const playwright = await import(process.env.MARKDOWN_PLAYWRIGHT_MODULE ? pathToFileURL(process.env.MARKDOWN_PLAYWRIGHT_MODULE).href : 'playwright-core');
 const list = (name, fallback) => (process.env[name] ?? fallback).split(',');
@@ -15,7 +16,7 @@ const failures = [];
 try {
   // Intentionally sequential: never overlap browsers, cases, or a build.
   for (const name of list('MARKDOWN_FRAGMENT_BROWSERS', 'chromium,firefox,webkit')) {
-    const browser = await playwright[name].launch();
+    const browser = await launchBrowser(playwright[name]);
     versions[name] = browser.version();
     console.log(name, versions[name]);
     try {

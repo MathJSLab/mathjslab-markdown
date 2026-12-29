@@ -97,15 +97,16 @@ const executor = createBrowserMathJSLabWorkerExecutor({
 ```
 
 `numeric` is the core's `SessionOptions['numeric']` type. Omit it to retain
-core defaults. This contract targets the published `mathjslab@^2.10.0` optional
-peer. The adapter deep-copies it when the executor is constructed and copies
-that snapshot for every document session. Mutating the original object later
-changes neither existing nor future sessions of this executor. Different
-creation defaults require a new executor and new document sessions; initialize
-the replacement successfully before disposing the previous document. No
-workspace replay or conversion is performed. Separate executors can run number
-and decimal sessions simultaneously. Each document owns its workspace and
-storage.
+core defaults. This contract targets the `mathjslab@^3.0.0` dependency. Until
+3.0.0 is published, use the preserved local release candidate for validation;
+see the [migration record](mathjslab-3.0.0-migration.md). The adapter
+deep-copies it when the executor is constructed and copies that snapshot for
+every document session. Mutating the original object later changes neither
+existing nor future sessions of this executor. Different creation defaults
+require a new executor and new document sessions; initialize the replacement
+successfully before disposing the previous document. No workspace replay or
+conversion is performed. Separate executors can run number and decimal sessions
+simultaneously. Each document owns its workspace and storage.
 
 Browser sessions expose optional `reset()` through `MathJSLabExecutionSession`;
 other custom executors need not implement it. Await reset before further work.
@@ -139,3 +140,25 @@ not dispose already-materialized DOM outputs.
 This is the contract offered to mathjslab-app; it does not assume its
 preference UI, session replacement or Worker asset deployment has been
 implemented.
+
+## Values, syntax and transport in MathJSLab 3.0.0
+
+Matrix and cell syntax parses to `ARRAY_LITERAL` nodes with `elements`,
+`rowEnds` and `isCell`; evaluation produces materialized values. A parse result
+is not a `MultiArray`, and its source-order elements are not numeric storage.
+The Markdown adapter uses parsing to identify statements and suppression, and
+the runtime evaluates those statements before producing output.
+
+Materialized `MultiArray.array` is one generic JavaScript Array in column-major
+order. Use engine indexing/access helpers or linear offsets when a custom host
+adapter needs its elements. Do not retain a row layout or convert arbitrary
+decimal/generic elements to JavaScript numbers for rendering.
+
+Worker values use `RuntimeValueCodec` version 1. Its `dimensions`, `cell`,
+`values`/`packed` fields retain external row/page order and decimal precision
+decisions. These encoded arrays are not the internal column-major backing
+array. The standard browser adapter renders runtime MathML and keeps encoded
+data out of the DOM; it does not reinterpret wire values as AST or storage.
+`JSON.stringify(MultiArray)` exposes the linear backing array and is not a
+substitute for the codec. Custom local executors remain host-owned and must
+evaluate syntax before formatting values.

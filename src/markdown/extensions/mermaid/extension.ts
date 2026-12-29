@@ -2,7 +2,7 @@ import type { MarkdownDocumentContext, MarkdownExtension } from '../../../Markdo
 import { mermaidManifest } from './manifest.js';
 import { renderExtensionError } from '../../extensionUtils.js';
 
-type MermaidApi = typeof import('mermaid').default;
+type MermaidApi = ReturnType<typeof import('@mermaid-js/mermaid-max').createMermaid>;
 let sequence = 0;
 
 export const mermaidExtension = (): MarkdownExtension => {
@@ -10,14 +10,18 @@ export const mermaidExtension = (): MarkdownExtension => {
   const rendered = new Set<Element>();
 
   const load = (): Promise<MermaidApi> => {
-    loading ??= import(/* webpackChunkName: "markdown-mermaid" */ 'mermaid').then(async ({ default: mermaid }) => {
-      // Mermaid tooltips need the selection prototype extension in production bundles.
-      await import('d3-transition');
+    loading ??= Promise.all([
+      import(/* webpackChunkName: "markdown-mermaid" */ '@mermaid-js/mermaid-max'),
+      import(/* webpackChunkName: "markdown-mermaid" */ '@mermaid-js/plugin-html-labels/loader'),
+    ]).then(async ([{ createMermaid }, { createHtmlLabelsLoader }]) => {
+      const mermaid = createMermaid();
+      // Mermaid Max keeps the v12 plugins and layouts. Its default HTML loader
+      // locks labels to the host; retain this extension's existing per-diagram
+      // htmlLabels setting, including false for standalone SVG export.
+      await mermaid.registerPlugins([createHtmlLabelsLoader({ defaultEnabled: true, secure: false })]);
       mermaid.initialize({
-        startOnLoad: false,
         theme: 'neutral',
         securityLevel: 'strict',
-        suppressErrorRendering: true,
       });
       return mermaid;
     });

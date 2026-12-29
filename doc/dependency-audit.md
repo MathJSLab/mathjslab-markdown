@@ -1,5 +1,9 @@
 # Dependency audit — 0.10.0
 
+This is a historical 0.10.0 report. The current MathJSLab dependency target and
+local candidate validation are documented in the
+[3.0.0 migration record](mathjslab-3.0.0-migration.md).
+
 The release uses mathjslab 2.10.0 from npm, both as an optional peer and a
 matching development dependency. Runtime renderer updates include marked
 18.1.3, Three.js/@types 0.187.0 and Verovio 6.4.0. Build tools include ESLint

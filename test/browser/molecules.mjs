@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium, firefox, webkit } from 'playwright-core';
 import { serveStatic } from '../hdl-browser/static-server.mjs';
+import { launchBrowser } from './launchBrowser.mjs';
 
 const server = await serveStatic();
 const results = [];
@@ -9,7 +10,7 @@ try {
   // Build first; engines and cases run sequentially.
   for (const name of (process.env.MARKDOWN_MOLECULE_BROWSERS ?? 'chromium,firefox,webkit').split(',')) {
     const headed = (process.env.MARKDOWN_MOLECULE_HEADED ?? '').split(',');
-    const browser = await { chromium, firefox, webkit }[name].launch({ headless: !headed.includes('1') && !headed.includes(name) });
+    const browser = await launchBrowser({ chromium, firefox, webkit }[name], { headless: !headed.includes('1') && !headed.includes(name) });
     try {
       for (const mode of (process.env.MARKDOWN_MOLECULE_MODES ?? 'native,absent').split(','))
         for (const language of ['pdb', 'xyz']) {

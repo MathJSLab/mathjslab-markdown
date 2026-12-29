@@ -134,6 +134,7 @@ test('public package exports point to emitted modules and declarations', () => {
   }
   assert.equal('mathjslab-app' in manifest.dependencies, false);
   assert.equal('plotly.js-dist-min' in manifest.dependencies, false);
+  assert.equal(manifest.dependencies.mathjslab, '^3.0.0');
   assert.equal(manifest.peerDependenciesMeta.mathjslab.optional, true);
 });
 

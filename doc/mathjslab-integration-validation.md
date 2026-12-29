@@ -1,5 +1,12 @@
 # MathJSLab integration validation — 0.10.0
 
+This is a historical 0.10.0 validation record, including its original npm
+installation instructions. For the published MathJSLab 3.0.0 dependency and
+current installation/release workflow, see [README](../README.md) and
+[npm publishing](npm-publishing.md). The
+[3.0.0 migration record](mathjslab-3.0.0-migration.md) preserves the earlier
+local-candidate validation.
+
 The release contract targets the published mathjslab 2.10.0 distribution from
 npm. The local file dependency used for initial development has been removed;
 release validation must resolve the registry package and its built Workers. See

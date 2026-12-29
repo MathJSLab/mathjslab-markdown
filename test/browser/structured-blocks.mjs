@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { chromium, firefox, webkit } from 'playwright-core';
 import { serveStatic } from '../hdl-browser/static-server.mjs';
+import { launchBrowser } from './launchBrowser.mjs';
 
 const server = await serveStatic();
 try {
   for (const name of (process.env.MARKDOWN_STRUCTURED_BROWSERS ?? 'chromium,firefox,webkit').split(',')) {
-    const browser = await { chromium, firefox, webkit }[name].launch();
+    const browser = await launchBrowser({ chromium, firefox, webkit }[name]);
     try {
       const page = await browser.newPage();
       const errors = [];

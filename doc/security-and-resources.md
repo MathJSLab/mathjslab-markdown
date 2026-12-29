@@ -15,9 +15,9 @@ renderer does not make authored content trustworthy.
 HTML/SVG/MathML produced during the Markdown-to-HTML pass is sanitized in
 restricted modes. Extensions that render later own their output and resource
 boundaries. For example, Vega-Lite uses a policy-aware loader for its live SVG.
-`parse()` is a
-low-level synchronous operation and does not sanitize or validate URLs; use
-managed rendering APIs before inserting untrusted content into DOM.
+`parse()` is a low-level synchronous operation and does not sanitize or
+validate URLs; use managed rendering APIs before inserting untrusted content
+into DOM.
 
 `allowedCapabilities` is an explicit grant. If engine and document both set a
 list, the effective grant is their intersection: the document cannot expand the

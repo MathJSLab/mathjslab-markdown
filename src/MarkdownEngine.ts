@@ -662,10 +662,14 @@ export class MarkdownEngine {
         const entry = this.fences.get(language);
         if (!entry) return false;
         const raw = (token as typeof token & { raw?: string }).raw;
+        // Marked 18.4 adds one LF to fenced tokens whose content already ends
+        // in LF. Keep the extension source contract without trimming payload
+        // whitespace or changing indented/custom code tokens.
+        const source = raw && /^ {0,3}(?:`{3,}|~{3,})/.test(raw) && token.text.endsWith('\n') ? token.text.slice(0, -1) : token.text;
         const line = this.sourceLineForToken(raw);
         const sourceLocation = line === undefined ? '' : ` data-markdown-line="${line}"`;
         const info = entry.fence.sizing ? ` data-markdown-size-info="${escapeHTML(token.lang?.trim().slice(language.length).trim() ?? '').replace(/"/g, '&quot;')}"` : '';
-        return `<div class="${entry.fence.className}" data-markdown-extension="${entry.extension.name}" data-markdown-language="${language}"${sourceLocation}${info}><pre class="markdown-extension-source">${escapeHTML(token.text)}</pre></div>`;
+        return `<div class="${entry.fence.className}" data-markdown-extension="${entry.extension.name}" data-markdown-language="${language}"${sourceLocation}${info}><pre class="markdown-extension-source">${escapeHTML(source)}</pre></div>`;
       },
     };
     this.parser.options(markdownProfiles[this.profile]);

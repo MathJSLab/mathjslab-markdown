@@ -35,6 +35,7 @@ const statementSources = (interpreter: Interpreter, source: string): string[] =>
   const tree = interpreter.Parse(source);
   if (tree.type === 'VOID') return [];
   if (tree.type !== 'LIST') return [source];
+  // ARRAY_LITERAL nodes remain syntax here; only the runtime materializes values.
   return tree.list.map((statement: NodeInput, index: number) => {
     const previous = tree.list[index - 1];
     const next = tree.list[index + 1];
@@ -121,8 +122,9 @@ export const createBrowserMathJSLabWorkerExecutor = (options: BrowserMathJSLabWo
   const materialize = async (outputs: readonly RuntimeOutput[], suppressValue = false): Promise<readonly MathJSLabOutput[]> => {
     const result: MathJSLabOutput[] = [];
     for (const [index, output] of outputs.entries()) {
-      // The runtime emits text/MathML/data representations of the same value.
-      // Keep MathML for that value, and retain independent text effects.
+      // Data is the runtime codec's transport representation, whose row/page
+      // order differs from MultiArray's internal storage. Render the runtime's
+      // MathML directly and retain independent text effects.
       if (output.type === 'data' || (output.type === 'text' && outputs[index + 1]?.type === 'mathml')) continue;
       // The runtime returns a final value even for a semicolon-terminated source.
       // Suppress only that leading value group, retaining independent host effects.

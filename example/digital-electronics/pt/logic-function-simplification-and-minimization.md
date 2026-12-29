@@ -2,11 +2,11 @@
 
 No [Capítulo 3](boolean-algebra-and-logic-functions.md), estudamos a
 equivalência entre expressões booleanas e suas representações canônicas. No
-[Seção 3.7](boolean-algebra-and-logic-functions.md#sec-logic-gates), relacionamos essas
-expressões a redes de portas lógicas. Neste capítulo, passamos da
-**representação de uma função** à **escolha de uma implementação**: buscamos
-expressões equivalentes que possam ser realizadas de maneira adequada às
-restrições do projeto.
+[Seção 3.7](boolean-algebra-and-logic-functions.md#sec-logic-gates),
+relacionamos essas expressões a redes de portas lógicas. Neste capítulo,
+passamos da **representação de uma função** à **escolha de uma implementação**:
+buscamos expressões equivalentes que possam ser realizadas de maneira adequada
+às restrições do projeto.
 
 A minimização algébrica é um ponto de partida, não uma garantia de circuito
 fisicamente ótimo. O número de portas, a quantidade de entradas por porta, a

@@ -11,9 +11,7 @@ export const molecule3DExtension = (): MarkdownExtension => {
   const dispose = (container: Element): void => {
     const entry = viewers.get(container);
     entry?.disconnect();
-    entry?.viewer.spin(false);
-    entry?.viewer.removeAllModels();
-    entry?.viewer.clear();
+    entry?.viewer.destroy();
     viewers.delete(container);
     container.replaceChildren();
   };
@@ -72,17 +70,7 @@ export const molecule3DExtension = (): MarkdownExtension => {
       if (viewer) {
         viewers.delete(container);
         try {
-          viewer.spin(false);
-        } catch {
-          /* Continue releasing a partially initialized viewer. */
-        }
-        try {
-          viewer.removeAllModels();
-        } catch {
-          /* Continue releasing a partially initialized viewer. */
-        }
-        try {
-          viewer.clear();
+          viewer.destroy();
         } catch {
           /* Continue releasing a partially initialized viewer. */
         }

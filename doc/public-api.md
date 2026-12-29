@@ -88,16 +88,26 @@ executor. `createBrowserMathJSLabWorkerExecutor` requires a host-owned Worker
 factory and synchronous `toMathML`; its optional renderer materializes plots.
 Neither the Worker nor the numerical runtime depends on Plotly or DOM.
 
-`BrowserMathJSLabWorkerExecutorOptions.numeric` accepts the published core's
+`BrowserMathJSLabWorkerExecutorOptions.numeric` accepts the core's
 `SessionOptions['numeric']`. It is copied when the executor is created and
 again for each document. The browser session implements optional `reset()`:
 await it to clear workspace/storage and restore initial numeric settings. With
-MathJSLab 2.10.0, user `configure('real', backend)` calls can switch a live
+MathJSLab 3.0.0, user `configure('real', backend)` calls can switch a live
 session while retaining its workspace; number conversion can lose precision.
 The initial snapshot still controls reset and recovery after Worker
 termination. See the
 [numeric integration contract](integration.md#numeric-sessions-in-the-browser-worker-adapter)
 for diagnostics, defaults and host responsibilities.
+
+The dependency target is `mathjslab@^3.0.0`; validation before its publication
+uses the preserved local candidate. Markdown's public API version and Worker
+protocol remain unchanged. Its executor result `value` remains `unknown`:
+custom executors own that value, while the standard browser adapter renders
+runtime output records and does not expose its encoded data as DOM content.
+Renderers consume explicit output records; neither the component nor extensions
+assume a `MultiArray` storage layout. See the
+[3.0.0 migration record](mathjslab-3.0.0-migration.md) for syntax, materialized
+values and codec boundaries.
 
 `materializePlotlyOutput` adapts a serializable request to rich-output
 lifecycle through the injected renderer. The application composes its own

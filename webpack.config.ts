@@ -26,7 +26,7 @@ export default (_environment: unknown, arguments_: { mode?: 'development' | 'pro
       {
         test: /\.ts$/i,
         exclude: /node_modules/,
-        use: [{ loader: 'ts-loader', options: { configFile: 'tsconfig.build.json' } }],
+        use: [{ loader: 'ts-loader', options: { configFile: 'tsconfig.build.json', compiler: '@typescript/native', compilerOptions: { declaration: false } } }],
       },
       { test: /\.css$/i, resourceQuery: /inline/, type: 'asset/source' },
       { test: /run-tex\.js$/i, resourceQuery: /url/, type: 'asset/resource', generator: { filename: 'tikzjax/run-tex.js' } },

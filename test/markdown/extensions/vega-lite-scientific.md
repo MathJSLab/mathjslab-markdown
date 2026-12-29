@@ -1,6 +1,7 @@
 # Opposed voltage axes
 
-The right-to-left PMOS scale displays positive voltage magnitudes without changing the samples.
+The right-to-left PMOS scale displays positive voltage magnitudes without
+changing the samples.
 
 ```vega-lite
 {

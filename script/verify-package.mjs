@@ -11,6 +11,12 @@ const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'ut
 assert.equal(manifest.repository.url, 'git+https://github.com/MathJSLab/mathjslab-markdown.git');
 assert.equal(manifest.private, undefined);
 assert.equal(manifest.peerDependenciesMeta.mathjslab.optional, true);
+assert.equal(manifest.dependencies.mathjslab, '^3.0.0');
+const dependencyLock = JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8'));
+assert.equal(dependencyLock.packages[''].dependencies.mathjslab, manifest.dependencies.mathjslab);
+assert.equal(dependencyLock.packages['node_modules/mathjslab'].version, '3.0.0');
+assert.equal(dependencyLock.packages['node_modules/mathjslab'].resolved, 'https://registry.npmjs.org/mathjslab/-/mathjslab-3.0.0.tgz');
+assert.equal(dependencyLock.packages['node_modules/mathjslab'].link, undefined);
 for (const group of ['dependencies', 'optionalDependencies', 'peerDependencies']) {
   for (const [name, version] of Object.entries(manifest[group] ?? {})) {
     assert.ok(!/^(file:|link:|workspace:)/.test(version), group + ': ' + name + ' must be installable from npm');

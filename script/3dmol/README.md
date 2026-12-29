@@ -1,6 +1,6 @@
 # Private 3Dmol compatibility runtime
 
-3Dmol 2.5.5 reads the bare `OffscreenCanvas` identifier in `initGL` before
+3Dmol 3.0.0 reads the bare `OffscreenCanvas` identifier in `initGL` before
 choosing its HTML canvas fallback. Environments with WebGL but no such global
 raise `ReferenceError`, followed by an uninitialized `clearDepth` error.
 
@@ -12,6 +12,13 @@ with `typeof`, uses the offscreen path only when its WebGL2 and bitmap contexts
 are usable, and otherwise reaches the existing HTML WebGL2/WebGL1 fallback.
 Offscreen initialization exceptions also fall back to HTML canvas. No other
 renderer method is changed.
+
+The 3.0.0 recipe was reviewed against the installed `src/WebGL/Renderer.ts` and
+`build/3Dmol.js` (upstream commit `b351517bb2616ae627ef35a3d4319a3694ee1f3d`).
+Its `initGL` method retains the same optional-canvas assumptions as 2.5.5, so
+the guarded replacement remains necessary. The Markdown extension uses the
+3.0.0 `GLViewer.destroy()` method to release controls, timers, listeners and
+graphics resources on disposal.
 
 The generated runtime wraps the upstream UMD factory in a private ES module,
 removes its inline source map and exports its API as the default export. It

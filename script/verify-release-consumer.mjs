@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
@@ -8,19 +9,33 @@ import ts from 'typescript';
 
 // Install the exact validated archive; never substitute workspace source imports.
 const archive = path.resolve(process.argv[2] ?? '');
-assert.ok(process.argv[2]?.endsWith('.tgz'), 'Run npm run verify:consumer -- ARCHIVE.tgz');
+assert.ok(process.argv[2]?.endsWith('.tgz') && process.argv.length <= 4, 'Run npm run verify:consumer -- MARKDOWN.tgz [MATHJSLAB.tgz]');
 assert.ok(process.env.npm_execpath, 'Run through npm run verify:consumer.');
+// The optional candidate is only an installation input for this isolated consumer.
+// The distributed manifest continues to require the public MathJSLab version.
+const engineArchive = process.argv[3] && path.resolve(process.argv[3]);
+if (engineArchive) {
+  assert.ok(engineArchive.endsWith('.tgz'), 'The engine candidate must be a .tgz archive.');
+  const receipt = JSON.parse(readFileSync(path.join(path.dirname(engineArchive), 'release.json')));
+  assert.equal(receipt.name, 'mathjslab');
+  assert.equal(receipt.version, '3.0.0');
+  assert.equal(receipt.filename, path.basename(engineArchive));
+  const bytes = readFileSync(engineArchive);
+  assert.equal('sha512-' + createHash('sha512').update(bytes).digest('base64'), receipt.integrity);
+  assert.equal(createHash('sha1').update(bytes).digest('hex'), receipt.shasum);
+}
 const root = process.cwd();
 mkdirSync('test-results', { recursive: true });
 const directory = mkdtempSync(path.join(tmpdir(), 'mathjslab-markdown-consumer-'));
 writeFileSync(path.join(directory, 'package.json'), JSON.stringify({ name: 'markdown-release-consumer', private: true, type: 'module' }));
-execFileSync(process.execPath, [process.env.npm_execpath, 'install', '--ignore-scripts', '--omit=optional', '--no-audit', '--no-fund', archive, 'mathjslab@2.10.0'], {
+execFileSync(process.execPath, [process.env.npm_execpath, 'install', '--ignore-scripts', '--omit=optional', '--no-audit', '--no-fund', archive, engineArchive ?? 'mathjslab@3.0.0'], {
   cwd: directory,
   stdio: 'inherit',
   windowsHide: true,
 });
 const manifest = JSON.parse(readFileSync(path.join(directory, 'node_modules/mathjslab/package.json')));
-assert.equal(manifest.version, '2.10.0');
+assert.equal(manifest.version, '3.0.0');
+assert.equal(JSON.parse(readFileSync(path.join(directory, 'node_modules/mathjslab-markdown/package.json'))).dependencies.mathjslab, '^3.0.0');
 const require = createRequire(path.join(directory, 'package.json'));
 for (const name of ['vega', 'vega-lite', 'vega-embed']) {
   assert.throws(() => require.resolve(name), { code: 'MODULE_NOT_FOUND' });
@@ -79,4 +94,6 @@ const program = ts.createProgram([entry], {
 });
 const diagnostics = ts.getPreEmitDiagnostics(program);
 assert.equal(diagnostics.length, 0, ts.formatDiagnosticsWithColorAndContext(diagnostics, { getCanonicalFileName: String, getCurrentDirectory: () => root, getNewLine: () => '\n' }));
-console.log(`Installed archive imports, public numeric/reset declarations and real Worker tests passed: ${directory}`);
+console.log(
+  `Installed archive imports, public numeric/reset declarations and real Worker tests passed (${engineArchive ? 'local MathJSLab candidate' : 'npm MathJSLab 3.0.0'}): ${directory}`,
+);

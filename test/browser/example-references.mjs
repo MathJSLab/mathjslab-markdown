@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { chromium, firefox, webkit } from 'playwright-core';
 import { serveStatic } from '../hdl-browser/static-server.mjs';
+import { launchBrowser } from './launchBrowser.mjs';
 
 const chapter = '/example/digital-electronics/pt/introduction-to-digital-electronics.md';
 const server = await serveStatic();
@@ -9,7 +10,7 @@ const results = [];
 const sources = [[chapter, 'pt-BR'], ...['pt', 'en', 'es'].map((lang) => [`/example/${lang}/blocos-didaticos.md`, lang])];
 try {
   for (const name of (process.env.MARKDOWN_EXAMPLE_BROWSERS ?? 'chromium,firefox,webkit').split(',')) {
-    const browser = await { chromium, firefox, webkit }[name].launch();
+    const browser = await launchBrowser({ chromium, firefox, webkit }[name]);
     try {
       for (const [source, locale] of sources) {
         const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });

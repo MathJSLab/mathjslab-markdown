@@ -13,6 +13,7 @@ const viewer = {
   spin: jest.fn(),
   removeAllModels: jest.fn(),
   clear: jest.fn(),
+  destroy: jest.fn(),
 };
 jest.unstable_mockModule('../../src/markdown/extensions/molecule-3d/vendor/3dmol.js', () => ({ default: { createViewer: jest.fn(() => viewer) } }));
 const result = { view: { resize: jest.fn(), runAsync: jest.fn(async () => undefined) }, finalize: jest.fn() };
@@ -40,15 +41,40 @@ it('renders non-protein PDB atoms and retains the viewer for resize until dispos
   expect(viewer.addModel).toHaveBeenCalledWith('ATOM water', 'pdb', { keepH: true });
   expect(viewer.setStyle).toHaveBeenCalledWith({}, expect.objectContaining({ stick: expect.anything(), sphere: expect.anything() }));
   expect(viewer.zoomTo).toHaveBeenCalled();
-  expect(viewer.clear).not.toHaveBeenCalled();
+  expect(viewer.destroy).not.toHaveBeenCalled();
   resize!(640, 420);
   expect(viewer.resize).toHaveBeenCalledTimes(1);
   expect(viewer.render).toHaveBeenCalledTimes(2);
   await extension.dispose!();
   expect(disconnect).toHaveBeenCalled();
-  expect(viewer.clear).toHaveBeenCalled();
+  expect(viewer.destroy).toHaveBeenCalledTimes(1);
+  await extension.dispose!();
+  expect(viewer.destroy).toHaveBeenCalledTimes(1);
   bounds.mockRestore();
   container.remove();
+});
+
+it('destroys a molecular viewer when model loading fails before resize observation', async () => {
+  viewer.destroy.mockClear();
+  const container = document.createElement('div');
+  document.body.append(container);
+  const bounds = jest.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({ width: 640, height: 420 } as DOMRect);
+  viewer.addModel.mockImplementationOnce(() => {
+    throw new Error('Invalid molecular model');
+  });
+  const observeResize = jest.fn();
+  const extension = molecule3DExtension();
+  try {
+    await extension.fences![0]!.render(container, 'invalid', { observeResize });
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain('Invalid molecular model');
+    expect(observeResize).not.toHaveBeenCalled();
+    expect(viewer.destroy).toHaveBeenCalledTimes(1);
+    await extension.dispose!();
+    expect(viewer.destroy).toHaveBeenCalledTimes(1);
+  } finally {
+    bounds.mockRestore();
+    container.remove();
+  }
 });
 
 it('keeps the Vega view alive in resize callbacks and finalizes only on disposal', async () => {
@@ -185,7 +211,7 @@ it.each(['pdb', 'cif', 'mmcif', 'sdf', 'mol2', 'xyz', 'cube'])('sizes the %s vie
     expect(viewer.resize).toHaveBeenCalledTimes(1);
     await session.dispose();
     expect(disconnect).toHaveBeenCalled();
-    expect(viewer.clear).toHaveBeenCalled();
+    expect(viewer.destroy).toHaveBeenCalledTimes(1);
   } finally {
     await engine.dispose();
     bounds.mockRestore();
